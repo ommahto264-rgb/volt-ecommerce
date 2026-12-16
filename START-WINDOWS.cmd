@@ -1,0 +1,12 @@
+@echo off
+cd /d "%~dp0"
+where node >nul 2>nul
+if errorlevel 1 (
+ echo Install Node.js 24, then reopen this launcher.
+ pause
+ exit /b 1
+)
+echo Open http://127.0.0.1:3000 after the server starts.
+echo Keep this window open during the demo. Press Ctrl+C to stop.
+node start.cjs
+pause

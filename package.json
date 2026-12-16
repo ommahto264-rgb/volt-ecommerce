@@ -1,0 +1,14 @@
+{
+  "name": "volt-ecommerce-lab",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Om Mahto and Md Kaif",
+  "engines": {"node": ">=22.13.0 <23 || >=24"},
+  "scripts": {
+    "start": "node start.cjs",
+    "test": "npm --prefix backend test",
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend",
+    "build": "npm run build --prefix frontend && npm run bundle --prefix backend",
+    "lint": "npm run lint --prefix frontend"
+  }
+}

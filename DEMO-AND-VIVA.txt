@@ -1,0 +1,61 @@
+VOLT  /  Lab demonstration and viva notes
+
+Before class
+Extract everything. Run node start.cjs in the Volt folder. Open
+http://127.0.0.1:3000 and leave the terminal open. Test with sample data only.
+Use the Shopper and Admin buttons on Sign in. Sign out from the profile page
+between roles. If you rehearse, remember that the database saves your orders.
+
+Opening
+"Volt is an electronics store built with React, Express and SQL. I will show
+how a guest cart becomes an order, how the store updates stock and how the
+receipt keeps the original price when the catalogue changes."
+
+Demonstration
+1. Filter Audio by price. Reset the filter and return to All products.
+2. Save the Pulse S2 watch with the heart button. Add one watch and two pairs
+   of Aero H1 headphones to the cart. Show the total.
+3. Select Checkout, then Shopper. Verify Rs 6,497 and place the sample order.
+   Show My orders, refresh and point out the two lines under one order ID.
+4. Keep one product in the cart. Use Buy now on a different product.
+   Confirm the order and show the first product is still in the cart.
+5. Sign out and select Admin. Show the reduced stock. Add a sample product,
+   edit it and remove that new product. Keep the original listings for the
+   next demonstration.
+
+Likely viva questions
+
+What kind of e-commerce is this?
+Business-to-consumer. A store manages its own listings and sells to individual
+customers. Seller applications are requests for review, not separate shops.
+
+Why does the server check stock if the browser already checked it?
+Another order may have used the stock. The server reads the latest quantity
+inside checkout. A stale cart gets a conflict response before a sale is saved.
+
+How do you calculate the order amount?
+Two pairs at Rs 1,999 each plus one watch at Rs 2,499 equals Rs 6,497.
+The database supplies the actual selling prices. Delivery is free in the demo.
+
+Why are orders and order_items separate tables?
+One order has a single buyer, delivery address and total. Each item has its
+own quantity and purchase price. Price edits do not rewrite past receipts.
+
+How do you prevent partial or duplicate orders?
+An SQL transaction commits all writes together or rolls them back. Reusing
+a checkout reference for the same account returns the saved receipt.
+
+What if two buyers request the last unit?
+PostgreSQL locks the selected rows during checkout. The local SQLite version
+queues whole transactions. The second purchase sees zero stock and fails.
+The last API test demonstrates this.
+
+How are login and admin access different?
+The API compares a password with a bcrypt hash and issues a signed session
+token. For protected operations it loads the account and checks its role.
+Cart changes also match the signed-in user ID.
+
+What is actually running today?
+The default local demo runs a real Express API and a SQLite file. PostgreSQL
+is an alternative mode tested separately. Checkout simulates cash on delivery.
+There is no live payment gateway or shipment.

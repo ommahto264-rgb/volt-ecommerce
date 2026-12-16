@@ -1,0 +1,26 @@
+VOLT   /   E-Commerce Laboratory IT595
+Om Mahto and Md Kaif
+
+1. Extract the entire ZIP into a writable folder.
+2. Use Node.js 22.13 or newer in the 22 series, or Node.js 24.
+   On Windows double-click START-WINDOWS.cmd. In Ubuntu or any terminal,
+   open the extracted Volt folder and run
+
+   node start.cjs
+
+3. Open http://127.0.0.1:3000 in Chrome or Edge. Keep the terminal open.
+   No npm install, database setup, internet connection or .env is needed.
+   A SQLite experimental warning on Node 22 is normal.
+
+A TWO-MINUTE DEMO
+* Add one Pulse S2 Smartwatch with the + button. Open Aero H1 Headphones,
+  choose quantity 2, then Add to cart. The cart total should be Rs 6,497.
+* Click Checkout, then Shopper on the sign-in page. The demo account has
+  sample address details. Click Place order and show the saved receipt.
+* Open the profile and sign out. Click Sign in, then Admin. Add a product,
+  choose a built-in photo, set the price and stock, and save. Find it in
+  the store with Search. Sign out after the demonstration.
+
+This is a local simulation. Use fictitious data. No money or shipments move.
+Stop the server with Ctrl+C. Your orders and product changes persist.
+For PostgreSQL, source editing and reset instructions, see README.md.
